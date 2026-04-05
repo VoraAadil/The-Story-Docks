@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-brand-red: #C0272D;
+  --color-brand-grey: #6D6E71;
+  --color-near-black: #1A1A18;
+  --color-warm-cream: #F5F2EC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-brand-grey bg-white antialiased selection:bg-brand-red selection:text-white;
+    line-height: 1.55;
+  }
+  h1 {
+    @apply font-serif text-[34px] md:text-[56px] leading-[1.1] tracking-tight text-white font-medium;
+  }
+  h2 {
+    @apply font-serif text-[26px] md:text-[38px] leading-[1.2] tracking-tight text-near-black font-medium;
+  }
+  p {
+    @apply text-[16px] md:text-[17px] leading-[1.6];
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-[1140px] mx-auto px-5;
+  }
+  .section-padding {
+    @apply py-[40px] md:py-[60px];
+  }
+  .btn-primary {
+    @apply bg-brand-red text-white px-6 py-3 rounded-[6px] font-bold text-center transition-all duration-300 hover:bg-[#A01D23] hover:translate-y-[-2px] active:translate-y-[0] shadow-md;
+  }
+  .btn-secondary {
+    @apply border border-white/40 text-white px-6 py-3 rounded-[6px] font-bold text-center transition-all duration-300 hover:bg-white hover:text-near-black hover:translate-y-[-2px];
+  }
+  .card-premium {
+    @apply bg-white rounded-[12px] border border-black/[0.05] shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:translate-y-[-4px];
+  }
+  .glass-card-premium {
+    @apply bg-white/5 backdrop-blur-md rounded-[12px] border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300 hover:translate-y-[-4px];
+  }
+}
+
+@layer utilities {
+  .gap-tight { @apply gap-4; }
+  .gap-base { @apply gap-6; }
+  .gap-wide { @apply gap-8; }
+}
